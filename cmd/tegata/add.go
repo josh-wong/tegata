@@ -13,6 +13,10 @@ import (
 )
 
 func newAddCmd() *cobra.Command {
+	return newAddCmdWithPassphraseReader(promptPassphrase)
+}
+
+func newAddCmdWithPassphraseReader(readPassphrase func(string) ([]byte, error)) *cobra.Command {
 	var (
 		scan      bool
 		credType  string
@@ -43,7 +47,7 @@ func newAddCmd() *cobra.Command {
 				return err
 			}
 
-			passphrase, err := promptPassphrase(i18n.T("cmd.add.prompt.secret"))
+			passphrase, err := readPassphrase(i18n.T("cmd.prompt.passphrase"))
 			if err != nil {
 				return err
 			}
